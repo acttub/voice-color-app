@@ -1,0 +1,130 @@
+{
+  "version": "2.14",
+  "children": [
+    {
+      "type": "frame",
+      "id": "waPl7",
+      "x": 0,
+      "y": 0,
+      "name": "Analyzing Screen",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "$bg",
+      "layout": "vertical",
+      "justifyContent": "center",
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "frame",
+          "id": "TGhFS",
+          "name": "Mascot Card",
+          "width": 240,
+          "height": 320,
+          "fill": "$card-bg",
+          "cornerRadius": 24,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#0000000A",
+            "offset": {
+              "x": 0,
+              "y": 2
+            },
+            "blur": 16
+          },
+          "layout": "vertical",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "aJvxp",
+              "name": "마스코트 (sit)",
+              "width": 200,
+              "height": 260,
+              "fill": "#ECEEF1",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "VdkJZ",
+                  "name": "Mascot Label",
+                  "fill": "$text-secondary",
+                  "content": "마스코트 (sit)",
+                  "fontFamily": "Noto Sans KR",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "xbwtT",
+          "name": "Loading Dots",
+          "gap": 10,
+          "padding": [
+            32,
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "EQ4dI",
+              "name": "Dot 1",
+              "fill": "$accent",
+              "width": 8,
+              "height": 8
+            },
+            {
+              "type": "ellipse",
+              "id": "g7N7F",
+              "name": "Dot 2",
+              "fill": "$accent",
+              "width": 8,
+              "height": 8
+            },
+            {
+              "type": "ellipse",
+              "id": "R5dVik",
+              "name": "Dot 3",
+              "fill": "$accent",
+              "width": 8,
+              "height": 8
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "bg": {
+      "type": "color",
+      "value": "#F7F8FA"
+    },
+    "accent": {
+      "type": "color",
+      "value": "#0A79FB"
+    },
+    "card-bg": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "text-secondary": {
+      "type": "color",
+      "value": "#9CA3AF"
+    },
+    "dot-muted": {
+      "type": "color",
+      "value": "#D1D5DB"
+    }
+  },
+  "fileToken": "b2ce939a-d1a8-46b5-affa-d4bbec279d91"
+}

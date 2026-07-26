@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter%3Awght%40100..900&family=Noto+Sans+KR%3Awght%40100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *, ::before, ::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      data-pencil-name="Voice Result Screen"
+      style="align-items: flex-start; background-color: #F7F8FA; box-sizing: border-box; display: flex; flex-direction: column; gap: 0px; height: fit-content; justify-content: flex-start; overflow: hidden; width: 390px"
+    >
+      <div
+        data-pencil-name="Status Bar"
+        style="align-items: center; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 0px; height: 54px; justify-content: space-between; padding: 17px 24px; width: 100%"
+      >
+        <div
+          data-pencil-name="Time"
+          style="box-sizing: border-box; color: #1A1C20; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-style: normal; font-weight: 600; letter-spacing: 0px; line-height: normal; text-align: left; white-space: nowrap"
+        >
+          9:41
+        </div>
+        <div
+          data-pencil-name="Status Icons"
+          style="align-items: center; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 6px; height: fit-content; justify-content: flex-start; width: fit-content"
+        >
+          <svg
+            data-pencil-name="Signal"
+            data-icon-name="signal"
+            data-icon-set="lucide"
+            viewBox="0 0 13.99993896484375 14"
+            preserveAspectRatio="xMidYMid meet"
+            xmlns="http://www.w3.org/2000/svg"
+            style="box-sizing: border-box; flex-shrink: 0; height: 16px; width: 16px"
+          >
+            <path
+              d="M12.69775 1.76367q-0.14014 0.04102-0.25976 0.15381-0.11963 0.11279-0.16065 0.25293-0.02734 0.09912-0.02734 4.82959 0 4.73047 0.02734 4.82959 0.05811 0.21191 0.23243 0.32471 0.17432 0.10938 0.37597 0.08886 0.20508-0.02051 0.35889-0.17431 0.12646-0.12646 0.15381-0.29395 0.02734-0.11279 0.02734-4.7749 0-4.66211-0.02734-4.7749-0.02734-0.16748-0.15381-0.29395-0.09912-0.11279-0.25293-0.15381-0.15381-0.04102-0.29395-0.01367z m-2.87109 2.33789q-0.18115 0.01367-0.31445 0.14698-0.1333 0.1333-0.16065 0.31445-0.02734 0.11279-0.02734 3.61963 0 3.50684 0.02734 3.59228 0.02734 0.18115 0.15381 0.29395 0.19824 0.19482 0.46143 0.17431 0.2666-0.02051 0.42041-0.24609l0.02734-0.02734q0.04443-0.05469 0.05811-0.19483 0.01367-0.16748 0.02734-0.7998l0-6.41211-0.04102-0.0957q-0.08545-0.21191-0.25292-0.30762-0.16748-0.09912-0.3794-0.05811z m-2.98047 2.33789q-0.25293 0.08545-0.37939 0.30762l-0.04102 0.08545 0 4.94238 0.02735 0.0957q0.08545 0.21192 0.29394 0.32471 0.09912 0.04102 0.25293 0.04102 0.15381 0 0.25293-0.04102 0.2085-0.11279 0.29395-0.32471l0.02734-0.0957 0-4.94238-0.04102-0.08545q-0.09912-0.18115-0.28027-0.2666-0.08545-0.04102-0.22559-0.04785-0.14014-0.00684-0.18115 0.00683z m-2.89844 2.32422q-0.14014 0.04102-0.25976 0.15381-0.11963 0.11279-0.16065 0.25293-0.02734 0.09912-0.02734 1.33984 0 1.23731 0.02734 1.31934 0.05811 0.21191 0.23243 0.32471 0.17432 0.10938 0.37597 0.08886 0.20508-0.02051 0.35889-0.17431 0.12646-0.12646 0.15381-0.29395 0.02734-0.11279 0.02734-1.2749 0-1.16211-0.02734-1.2749-0.02734-0.16748-0.15381-0.29395-0.09912-0.11279-0.25293-0.15381-0.15381-0.04102-0.29395-0.01367z m-2.87109 2.33789q-0.23584 0.02734-0.38281 0.23242-0.14697 0.20166-0.09229 0.44092 0.02734 0.18115 0.15381 0.29395 0.16748 0.16748 0.42041 0.16748 0.14014 0 0.23926-0.04102 0.2085-0.09912 0.28369-0.29394 0.07861-0.19824 0.03076-0.3999-0.04785-0.20508-0.23242-0.32129-0.18115-0.11963-0.42041-0.07862z"
+              fill="#1A1C20"
+            ></path>
+          </svg>
+          <svg
+            data-pencil-name="Wifi"
+            data-icon-name="wifi"
+            data-icon-set="lucide"
+            viewBox="0 0 13.99993896484375 14"
+            preserveAspectRatio="xMidYMid meet"
+            xmlns="http://www.w3.org/2000/svg"
+            style="box-sizing: border-box; flex-shrink: 0; height: 16px; width: 16px"
+          >
+            <path
+              d="M6.62061 2.35156q-1.5791 0.05811-3.05909 0.63916-1.47656 0.57764-2.67968 1.63037-0.18115 0.15381-0.23926 0.27344-0.05469 0.11621-0.05469 0.24268 0 0.25293 0.17432 0.42041 0.17432 0.16748 0.44091 0.15381 0.12646 0 0.2085-0.04102 0.08545-0.04102 0.31104-0.22559 0.40674-0.33496 0.75537-0.57421 1.66455-1.11768 3.67431-1.31934 2.00977-0.20508 3.87256 0.52295 1.20313 0.48877 2.25244 1.3706 0.22559 0.18457 0.30762 0.22559 0.08545 0.04102 0.21191 0.04102 0.2666 0.01367 0.44092-0.15381 0.17432-0.16748 0.17432-0.42041 0-0.12646-0.05811-0.24268-0.05469-0.11963-0.23584-0.27344-1.40137-1.22021-3.19238-1.8081-1.24414-0.42041-2.46435-0.46143l-0.39307-0.01367q-0.0957 0-0.44775 0.01367z m-0.09571 2.91211q-0.95361 0.07178-1.86279 0.42725-0.90918 0.35547-1.68164 0.97412-0.2085 0.16748-0.37598 0.33496-0.16748 0.16748-0.19482 0.23926-0.07178 0.12305-0.07178 0.26318 0 0.14014 0.06152 0.2666 0.06494 0.12646 0.19825 0.21192 0.1333 0.08203 0.27343 0.0957 0.14014 0.01367 0.24952-0.03418 0.11279-0.04785 0.25293-0.17432 1.03564-0.96729 2.32421-1.28857 1.28857-0.32129 2.54639-0.01367 1.26123 0.30762 2.22852 1.17578 0.2666 0.22559 0.38281 0.28711 0.11963 0.06152 0.27344 0.04785 0.15381-0.01367 0.28027-0.0957 0.12647-0.08545 0.18799-0.20166 0.06494-0.11963 0.06494-0.27344 0-0.15723-0.06494-0.27344-0.06152-0.11963-0.38965-0.40674-0.32813-0.28711-0.65283-0.49902-0.90918-0.60156-1.93115-0.86475-1.02197-0.2666-2.09864-0.19824z m0.02735 2.93945q-0.54688 0.07178-1.03565 0.29395-0.33496 0.15381-0.67334 0.41357-0.33496 0.25977-0.40674 0.42725-0.10938 0.25293 0 0.49219 0.11279 0.23584 0.3794 0.32129 0.29395 0.08203 0.58789-0.18457 0.68701-0.62891 1.59619-0.62891 0.90918 0 1.59619 0.62891 0.29395 0.2666 0.60156 0.18457 0.25293-0.08545 0.36231-0.32129 0.11279-0.23926 0.00342-0.49219-0.07178-0.16748-0.41016-0.42725-0.33496-0.25977-0.66992-0.41357-0.43408-0.2085-0.95361-0.28369-0.51611-0.07861-0.97754-0.01026z m0.34863 2.89844q-0.18115 0.02734-0.32129 0.16748-0.2085 0.21191-0.15381 0.50586 0.05469 0.29395 0.32129 0.42041 0.09912 0.04102 0.25293 0.04102 0.25293 0 0.42041-0.16748 0.12646-0.12646 0.15381-0.29395 0.05469-0.30762-0.15723-0.51611-0.2085-0.21191-0.51611-0.15723z"
+              fill="#1A1C20"
+            ></path>
+          </svg>
+          <svg
+            data-pencil-name="Battery"
+            data-icon-name="battery-full"
+            data-icon-set="lucide"
+            viewBox="0 0 13.99993896484375 14"
+            preserveAspectRatio="xMidYMid meet"
+            xmlns="http://www.w3.org/2000/svg"
+            style="box-sizing: border-box; flex-shrink: 0; height: 16px; width: 16px"
+          >
+            <path
+              d="M1.97559 2.95313q-0.56055 0.12646-0.93311 0.54003-0.36914 0.41357-0.44092 0.9878-0.02734 0.15381-0.02734 2.51904 0 2.36523 0.02734 2.51904 0.02734 0.30762 0.16748 0.58789 0.15381 0.32471 0.44092 0.56397 0.28711 0.23584 0.65283 0.34863l0.15381 0.05469 7.0957-0.01367q0.54688 0 0.63233-0.02735 0.48877-0.14014 0.81689-0.46826 0.33154-0.33154 0.47168-0.82031 0.02734-0.08545 0.02735-0.4751l0.01367-2.26953-0.01367-2.26953q0-0.38965-0.02735-0.4751-0.12646-0.48877-0.458-0.81689-0.32813-0.33154-0.80323-0.47168l-0.14013-0.04102-6.98633 0q-0.56055 0.01367-0.66992 0.02735z m7.58789 1.17578q0.2085 0.09912 0.30761 0.30761l0.04102 0.09912 0 4.92872-0.04102 0.09912q-0.14014 0.27686-0.43408 0.33496-0.09912 0.02734-3.59912 0.02734-3.5 0-3.60596-0.02051-0.10254-0.02051-0.17431-0.05468-0.06836-0.0376-0.14014-0.1128-0.06836-0.07861-0.11279-0.16064l-0.04102-0.09912 0-4.95606 0.04102-0.09912q0.05811-0.12646 0.16748-0.21533 0.11279-0.09229 0.25293-0.10596 0.09912-0.02734 3.66748-0.01367l3.57178 0 0.09912 0.04102z m-6.20362 1.13476q-0.12646 0.02734-0.23925 0.1333-0.10938 0.10596-0.16749 0.23242-0.02734 0.06836-0.02734 0.24952l0 1.12109 0 1.12109q0 0.18115 0.02734 0.24952 0.08545 0.21191 0.29395 0.3247 0.09912 0.04102 0.25293 0.04102 0.15381 0 0.25293-0.04102 0.2085-0.11279 0.29394-0.3247 0.02734-0.06836 0.02735-0.24952l0-1.12109 0-1.12109q0-0.18115-0.02735-0.24952-0.08545-0.19824-0.28369-0.30078-0.19482-0.10596-0.40332-0.06494z m2.33789 0q-0.14014 0.04102-0.25976 0.15381-0.11963 0.11279-0.16065 0.25293-0.02734 0.09912-0.02734 1.33984 0 1.2373 0.02734 1.31934 0.05811 0.21191 0.23243 0.32471 0.17432 0.10938 0.37597 0.08886 0.20508-0.02051 0.35889-0.17431 0.12646-0.12646 0.15381-0.29395 0.02734-0.11279 0.02734-1.2749 0-1.16211-0.02734-1.2749-0.02734-0.16748-0.15381-0.29395-0.09912-0.11279-0.25293-0.15381-0.15381-0.04102-0.29395-0.01367z m2.32422 0q-0.11279 0.02734-0.21875 0.11279-0.10254 0.08203-0.15381 0.18116-0.04785 0.09912-0.06152 0.31787-0.01367 0.21533-0.01367 1.12451 0 0.90918 0.01367 1.12793 0.01367 0.21533 0.05469 0.31445 0.04443 0.06836 0.11963 0.14014 0.07861 0.06836 0.16064 0.11279 0.23926 0.10938 0.48194 0 0.24609-0.11279 0.31787-0.36572 0.02734-0.08203 0.02734-1.32959 0-1.24756-0.02734-1.32959-0.05811-0.18115-0.19825-0.28711-0.14014-0.10596-0.32129-0.11963-0.11279-0.01367-0.18115 0z m4.67578 0q-0.14014 0.04102-0.25976 0.15381-0.11963 0.11279-0.16065 0.25293-0.02734 0.09912-0.02734 1.33984 0 1.2373 0.02734 1.31934 0.05811 0.21191 0.23243 0.32471 0.17432 0.10938 0.37597 0.08886 0.20508-0.02051 0.35889-0.17431 0.12646-0.12646 0.15381-0.29395 0.02734-0.11279 0.02734-1.2749 0-1.16211-0.02734-1.2749-0.02734-0.16748-0.15381-0.29395-0.09912-0.11279-0.25293-0.15381-0.15381-0.04102-0.29395-0.01367z"
+              fill="#1A1C20"
+            ></path>
+          </svg>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Content"
+        style="align-items: center; box-sizing: border-box; display: flex; flex-direction: column; flex-shrink: 0; gap: 20px; height: fit-content; justify-content: flex-start; padding: 8px 20px 32px 20px; width: 100%"
+      >
+        <div
+          data-pencil-name="Eyebrow"
+          style='box-sizing: border-box; color: #9CA3AF; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 13px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: normal; text-align: center; white-space: nowrap'
+        >
+          너의 보이스 컬러 — 16색 중 하나
+        </div>
+        <div
+          data-pencil-name="Result Card"
+          style="align-items: center; background-color: #FFFFFF; border-radius: 24px; box-shadow: 0px 4px 24px 0px #0000000D; box-sizing: border-box; display: flex; flex-direction: column; flex-shrink: 0; gap: 20px; height: fit-content; justify-content: flex-start; padding: 32px 24px 28px 24px; width: 100%"
+        >
+          <div
+            data-pencil-name="Emoji"
+            style='box-sizing: border-box; color: #1A1C20; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 56px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: normal; text-align: center; white-space: nowrap'
+          >
+            🎙️
+          </div>
+          <div
+            data-pencil-name="Axis Chip"
+            style="align-items: center; background-color: #F0F1F3; border-radius: 12px; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 0px; height: fit-content; justify-content: flex-start; padding: 5px 14px; width: fit-content"
+          >
+            <div
+              data-pencil-name="Axis Label"
+              style='box-sizing: border-box; color: #6B7280; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; letter-spacing: 0px; line-height: normal; text-align: left; white-space: nowrap'
+            >
+              저음 · 따뜻한
+            </div>
+          </div>
+          <div
+            data-pencil-name="Color Name"
+            style='box-sizing: border-box; color: #1A1C20; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 26px; font-style: normal; font-weight: 700; letter-spacing: 0px; line-height: normal; text-align: center; white-space: nowrap'
+          >
+            벨벳 · Velvet
+          </div>
+          <div
+            data-pencil-name="Catchline"
+            style='box-sizing: border-box; color: #6B7280; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: normal; text-align: center; width: 100%'
+          >
+            낮게 깔리면서 따뜻하게 감기는 목소리
+          </div>
+          <div
+            data-pencil-name="Grid Section"
+            style="align-items: center; box-sizing: border-box; display: flex; flex-direction: column; flex-shrink: 0; gap: 10px; height: fit-content; justify-content: flex-start; width: 100%"
+          >
+            <div
+              data-pencil-name="Grid Row 1"
+              style="align-items: center; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 8px; height: fit-content; justify-content: center; width: fit-content"
+            >
+              <div
+                data-pencil-name="Cell 0"
+                style="background-color: #A7C7E7; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 30px; opacity: 0.3; width: 30px"
+              ></div>
+              <div
+                data-pencil-name="Cell 1"
+                style="background-color: #6FA8DC; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 30px; opacity: 0.3; width: 30px"
+              ></div>
+              <div
+                data-pencil-name="Cell 2"
+                style="background-color: #B6D7A8; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 30px; opacity: 0.3; width: 30px"
+              ></div>
+              <div
+                data-pencil-name="Cell 3"
+                style="background-color: #93C47D; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 30px; opacity: 0.3; width: 30px"
+              ></div>
+            </div>
+            <div
+              data-pencil-name="Grid Row 2"
+              style="align-items: center; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 8px; height: fit-content; justify-content: center; width: fit-content"
+            >
+              <div
+                data-pencil-name="Cell 4"
+                style="background-color: #FFD966; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 30px; opacity: 0.3; width: 30px"
+              ></div>
+              <div
+                data-pencil-name="Cell 5"
+                style="background-color: #F6B26B; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 30px; opacity: 0.3; width: 30px"
+              ></div>
+              <div
+                data-pencil-name="Cell 6"
+                style="background-color: #E06666; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 30px; opacity: 0.3; width: 30px"
+              ></div>
+              <div
+                data-pencil-name="Cell 7"
+                style="background-color: #CC4125; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 30px; opacity: 0.3; width: 30px"
+              ></div>
+            </div>
+            <div
+              data-pencil-name="Grid Row 3"
+              style="align-items: center; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 8px; height: fit-content; justify-content: center; width: fit-content"
+            >
+              <div
+                data-pencil-name="Cell 8"
+                style="background-color: #D5A6BD; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 30px; opacity: 0.3; width: 30px"
+              ></div>
+              <div
+                data-pencil-name="Cell 9"
+                style="background-color: #C27BA0; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 30px; opacity: 0.3; width: 30px"
+              ></div>
+              <div
+                data-pencil-name="Cell 10"
+                style="background-color: #B4A7D6; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 30px; opacity: 0.3; width: 30px"
+              ></div>
+              <div
+                data-pencil-name="Cell 11"
+                style="background-color: #8E7CC3; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 30px; opacity: 0.3; width: 30px"
+              ></div>
+            </div>
+            <div
+              data-pencil-name="Grid Row 4"
+              style="align-items: center; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 8px; height: fit-content; justify-content: center; width: fit-content"
+            >
+              <div
+                data-pencil-name="Highlight Cell"
+                style="align-items: center; box-sizing: border-box; display: flex; flex-direction: column; flex-shrink: 0; gap: 3px; height: fit-content; justify-content: center; width: fit-content"
+              >
+                <div
+                  data-pencil-name="Ring"
+                  style="align-items: center; border-radius: 18px; border: 2px solid #8B2252; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 0px; height: 36px; justify-content: center; width: 36px"
+                >
+                  <div
+                    data-pencil-name="Cell Dot"
+                    style="background-color: #8B2252; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 28px; width: 28px"
+                  ></div>
+                </div>
+                <div
+                  data-pencil-name="You Label"
+                  style='box-sizing: border-box; color: #8B2252; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 10px; font-style: normal; font-weight: 600; letter-spacing: 0px; line-height: normal; text-align: left; white-space: nowrap'
+                >
+                  너
+                </div>
+              </div>
+              <div
+                data-pencil-name="Cell 13"
+                style="background-color: #A0522D; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 30px; opacity: 0.3; width: 30px"
+              ></div>
+              <div
+                data-pencil-name="Cell 14"
+                style="background-color: #6D9EEB; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 30px; opacity: 0.3; width: 30px"
+              ></div>
+              <div
+                data-pencil-name="Cell 15"
+                style="background-color: #76A5AF; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; height: 30px; opacity: 0.3; width: 30px"
+              ></div>
+            </div>
+            <div
+              data-pencil-name="Grid Caption"
+              style='box-sizing: border-box; color: #9CA3AF; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 11px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: normal; text-align: center; white-space: nowrap'
+            >
+              저음 × 따뜻한 자리
+            </div>
+          </div>
+          <div
+            data-pencil-name="Description"
+            style='box-sizing: border-box; color: #6B7280; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 22px; text-align: center; width: 100%'
+          >
+            저음인데 온기가 있어서, 한 마디가 부드럽게 내려앉아.
+          </div>
+          <div
+            data-pencil-name="Chips Section"
+            style="align-items: center; box-sizing: border-box; display: flex; flex-direction: column; flex-shrink: 0; gap: 10px; height: fit-content; justify-content: flex-start; width: 100%"
+          >
+            <div
+              data-pencil-name="Chips Label"
+              style='box-sizing: border-box; color: #9CA3AF; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 12px; font-style: normal; font-weight: 500; letter-spacing: 0px; line-height: normal; text-align: left; white-space: nowrap'
+            >
+              이런 결이 자주 쓰이는 자리
+            </div>
+            <div
+              data-pencil-name="Chips Row 1"
+              style="align-items: flex-start; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 8px; height: fit-content; justify-content: center; width: 100%"
+            >
+              <div
+                data-pencil-name="Chip"
+                style="align-items: flex-start; background-color: #F0F1F3; border-radius: 10px; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 0px; height: fit-content; justify-content: flex-start; padding: 6px 12px; width: fit-content"
+              >
+                <div
+                  data-pencil-name="Chip Text"
+                  style='box-sizing: border-box; color: #6B7280; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 11px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: normal; text-align: left; white-space: nowrap'
+                >
+                  오래 듣고 싶은 내레이션
+                </div>
+              </div>
+              <div
+                data-pencil-name="Chip"
+                style="align-items: flex-start; background-color: #F0F1F3; border-radius: 10px; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 0px; height: fit-content; justify-content: flex-start; padding: 6px 12px; width: fit-content"
+              >
+                <div
+                  data-pencil-name="Chip Text"
+                  style='box-sizing: border-box; color: #6B7280; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 11px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: normal; text-align: left; white-space: nowrap'
+                >
+                  진심이 필요한 멜로
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Chips Row 2"
+              style="align-items: flex-start; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 8px; height: fit-content; justify-content: center; width: 100%"
+            >
+              <div
+                data-pencil-name="Chip"
+                style="align-items: flex-start; background-color: #F0F1F3; border-radius: 10px; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 0px; height: fit-content; justify-content: flex-start; padding: 6px 12px; width: fit-content"
+              >
+                <div
+                  data-pencil-name="Chip Text"
+                  style='box-sizing: border-box; color: #6B7280; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 11px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: normal; text-align: left; white-space: nowrap'
+                >
+                  믿게 되는 서사의 중심
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Divider"
+            style="background-color: #E5E7EB; box-sizing: border-box; flex-shrink: 0; height: 1px; width: 100%"
+          ></div>
+          <div
+            data-pencil-name="Bridge Line"
+            style='box-sizing: border-box; color: #9CA3AF; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 13px; font-style: italic; font-weight: 400; letter-spacing: 0px; line-height: 21px; text-align: center; width: 100%'
+          >
+            색에 좋고 나쁨은 없어. 그 색으로 무슨 생각을 실을지는 연습이고.
+          </div>
+          <div
+            data-pencil-name="CTA Button"
+            style="align-items: center; background-image: linear-gradient(-90deg, #0A79FB 0%, #3D9BFF 100%); background-repeat: no-repeat; background-size: 100% 100%; border-radius: 14px; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 0px; height: 52px; justify-content: center; width: 100%"
+          >
+            <div
+              data-pencil-name="CTA Label"
+              style='box-sizing: border-box; color: #FFFFFF; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 15px; font-style: normal; font-weight: 600; letter-spacing: 0px; line-height: normal; text-align: left; white-space: nowrap'
+            >
+              acttub에서 무료로 질문 연습 시작 →
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="Share Button"
+          style="align-items: center; background-color: #FFFFFF; border-radius: 14px; border: 1px solid #E5E7EB; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 0px; height: 50px; justify-content: center; width: 100%"
+        >
+          <div
+            data-pencil-name="Share Label"
+            style='box-sizing: border-box; color: #1A1C20; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 15px; font-style: normal; font-weight: 500; letter-spacing: 0px; line-height: normal; text-align: left; white-space: nowrap'
+          >
+            카드 공유하기
+          </div>
+        </div>
+        <div
+          data-pencil-name="Retry Button"
+          style="align-items: center; border-radius: 14px; box-sizing: border-box; display: flex; flex-direction: row; flex-shrink: 0; gap: 0px; height: 42px; justify-content: center; width: 100%"
+        >
+          <div
+            data-pencil-name="Retry Label"
+            style='box-sizing: border-box; color: #6B7280; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; letter-spacing: 0px; line-height: normal; text-align: left; white-space: nowrap'
+          >
+            다시 하기
+          </div>
+        </div>
+        <div
+          data-pencil-name="Bottom Link"
+          style='box-sizing: border-box; color: #0A79FB; font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 12px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: normal; text-align: center; white-space: nowrap'
+        >
+          목소리는 봤지? 이번엔 연기 스타일 MBTI →
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,406 @@
+{
+  "version": "2.14",
+  "children": [
+    {
+      "type": "frame",
+      "id": "nfJAY",
+      "x": 0,
+      "y": 0,
+      "name": "Recording Screen",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "$bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "yvzp9",
+          "name": "Status Bar",
+          "width": "fill_container",
+          "height": 62,
+          "padding": [
+            0,
+            24
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "Ly0Vl",
+              "name": "Time",
+              "fill": "$text-primary",
+              "content": "9:41",
+              "fontFamily": "Inter",
+              "fontSize": 15,
+              "fontWeight": "600"
+            },
+            {
+              "type": "frame",
+              "id": "zCO6x",
+              "name": "Status Icons",
+              "gap": 6,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "WxxMK",
+                  "name": "Signal",
+                  "width": 16,
+                  "height": 16,
+                  "icon": "signal",
+                  "library": "lucide",
+                  "fill": "$text-primary"
+                },
+                {
+                  "type": "icon",
+                  "id": "YARGS",
+                  "name": "Wifi",
+                  "width": 16,
+                  "height": 16,
+                  "icon": "wifi",
+                  "library": "lucide",
+                  "fill": "$text-primary"
+                },
+                {
+                  "type": "icon",
+                  "id": "tlZPY",
+                  "name": "Battery",
+                  "width": 16,
+                  "height": 16,
+                  "icon": "battery-full",
+                  "library": "lucide",
+                  "fill": "$text-primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "VyAQm",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            20,
+            24,
+            20
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "g5GXU",
+              "name": "Step Label",
+              "fill": "$text-secondary",
+              "content": "🎙️ 한 문장 녹음 · 최대 30초",
+              "textAlign": "center",
+              "fontFamily": "$font-main",
+              "fontSize": 16,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "eIffs",
+              "name": "Mascot Row",
+              "width": "fill_container",
+              "gap": 10,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "uePBJ",
+                  "name": "Speech Bubble",
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 16,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#0000000D",
+                    "offset": {
+                      "x": 0,
+                      "y": 1
+                    },
+                    "blur": 6
+                  },
+                  "padding": [
+                    10,
+                    14
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "MrcG8",
+                      "name": "Bubble Text",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": 220,
+                      "content": "틀려도 괜찮아. 그대로 이어 읽으면 돼.",
+                      "fontFamily": "$font-main",
+                      "fontSize": 13
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "t3fcHP",
+                  "name": "Mascot Placeholder",
+                  "width": 52,
+                  "height": 52,
+                  "fill": "$accent-light",
+                  "cornerRadius": 26,
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "o3ihM",
+                      "name": "Mascot Label",
+                      "fill": "$accent",
+                      "content": "마스코트\n(stand)",
+                      "lineHeight": 1.3,
+                      "textAlign": "center",
+                      "fontFamily": "$font-main",
+                      "fontSize": 9,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "eAqQ4",
+              "name": "Prompt Card",
+              "width": "fill_container",
+              "fill": "$card-bg",
+              "cornerRadius": 16,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#0000000F",
+                "offset": {
+                  "x": 0,
+                  "y": 2
+                },
+                "blur": 12
+              },
+              "layout": "vertical",
+              "gap": 12,
+              "padding": [
+                20,
+                22,
+                18,
+                22
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Sjv02",
+                  "name": "Prompt Label",
+                  "fill": "$text-tertiary",
+                  "content": "이 문장을 소리 내어 읽어줘",
+                  "fontFamily": "$font-main",
+                  "fontSize": 13
+                },
+                {
+                  "type": "text",
+                  "id": "NJZ45",
+                  "name": "Prompt Sentence",
+                  "fill": "$text-primary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "봄이 오면 벚꽃이\n온 거리를 물들인다",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$font-main",
+                  "fontSize": 21,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "nFcXR",
+                  "name": "Change Button Row",
+                  "width": "fill_container",
+                  "justifyContent": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "m0qgl",
+                      "name": "Change Button",
+                      "fill": "$accent",
+                      "content": "다른 문장으로 →",
+                      "fontFamily": "$font-main",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "iaPY2",
+              "name": "Hint Text",
+              "fill": "$text-tertiary",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "문장 내용은 결과에 반영되지 않아 — 목소리만 본다.\n편하게 한 문장 읽으면 돼. (녹음은 저장 안 해)",
+              "lineHeight": 1.6,
+              "textAlign": "center",
+              "fontFamily": "$font-main",
+              "fontSize": 12
+            },
+            {
+              "type": "text",
+              "id": "JuhQc",
+              "name": "Timer",
+              "fill": "$text-primary",
+              "content": "0.0s",
+              "fontFamily": "Inter",
+              "fontSize": 40,
+              "fontWeight": "300"
+            },
+            {
+              "type": "frame",
+              "id": "Nm5WV",
+              "name": "Meter Wrapper",
+              "width": "fill_container",
+              "height": 8,
+              "fill": "$meter-bg",
+              "cornerRadius": 4,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 4,
+                  "id": "rCG4E",
+                  "name": "Meter Fill",
+                  "fill": "$accent",
+                  "width": 0,
+                  "height": 8
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "wNjM6",
+              "name": "Button Group",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "h4IqRR",
+                  "name": "Record Button",
+                  "width": "fill_container",
+                  "height": 54,
+                  "fill": "$accent",
+                  "cornerRadius": 14,
+                  "gap": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "L16Is4",
+                      "name": "Mic Icon",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "mic",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    },
+                    {
+                      "type": "text",
+                      "id": "O0BZz",
+                      "name": "Record Label",
+                      "fill": "#FFFFFF",
+                      "content": "녹음 시작",
+                      "fontFamily": "$font-main",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "nD0Qj",
+                  "name": "Back Button",
+                  "width": "fill_container",
+                  "height": 48,
+                  "fill": "#FFFFFF00",
+                  "cornerRadius": 14,
+                  "stroke": "$border",
+                  "strokeWidth": 1.5,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "G5ns7",
+                      "name": "Back Label",
+                      "fill": "$text-secondary",
+                      "content": "뒤로",
+                      "fontFamily": "$font-main",
+                      "fontSize": 15,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "bg": {
+      "type": "color",
+      "value": "#F7F8FA"
+    },
+    "card-bg": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "accent": {
+      "type": "color",
+      "value": "#0A79FB"
+    },
+    "accent-light": {
+      "type": "color",
+      "value": "#E8F2FF"
+    },
+    "text-primary": {
+      "type": "color",
+      "value": "#1A1C1E"
+    },
+    "text-secondary": {
+      "type": "color",
+      "value": "#6B7280"
+    },
+    "text-tertiary": {
+      "type": "color",
+      "value": "#9CA3AF"
+    },
+    "border": {
+      "type": "color",
+      "value": "#E5E7EB"
+    },
+    "meter-bg": {
+      "type": "color",
+      "value": "#E5E7EB"
+    },
+    "font-main": {
+      "type": "string",
+      "value": "Noto Sans KR"
+    }
+  },
+  "fileToken": "a4c752d8-9e9f-443d-b52d-cb4b35175641"
+}

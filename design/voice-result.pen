@@ -1,0 +1,741 @@
+{
+  "version": "2.14",
+  "children": [
+    {
+      "type": "frame",
+      "id": "wC2Ou",
+      "x": 0,
+      "y": 0,
+      "name": "Voice Result Screen",
+      "clip": true,
+      "width": 390,
+      "fill": "$bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "NIq4A",
+          "name": "Status Bar",
+          "width": "fill_container",
+          "height": 54,
+          "padding": [
+            17,
+            24
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "OTQOw",
+              "name": "Time",
+              "fill": "$text-primary",
+              "content": "9:41",
+              "fontFamily": "Inter",
+              "fontSize": 15,
+              "fontWeight": "600"
+            },
+            {
+              "type": "frame",
+              "id": "c1ujg",
+              "name": "Status Icons",
+              "gap": 6,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "Gi906",
+                  "name": "Signal",
+                  "width": 16,
+                  "height": 16,
+                  "icon": "signal",
+                  "library": "lucide",
+                  "fill": "$text-primary"
+                },
+                {
+                  "type": "icon",
+                  "id": "x8tSp",
+                  "name": "Wifi",
+                  "width": 16,
+                  "height": 16,
+                  "icon": "wifi",
+                  "library": "lucide",
+                  "fill": "$text-primary"
+                },
+                {
+                  "type": "icon",
+                  "id": "sv5PU",
+                  "name": "Battery",
+                  "width": 16,
+                  "height": 16,
+                  "icon": "battery-full",
+                  "library": "lucide",
+                  "fill": "$text-primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "SCePI",
+          "name": "Content",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            20,
+            32,
+            20
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "d3c8AZ",
+              "name": "Eyebrow",
+              "fill": "$text-tertiary",
+              "content": "너의 보이스 컬러 — 16색 중 하나",
+              "textAlign": "center",
+              "fontFamily": "Noto Sans KR",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "uZoYp",
+              "name": "Result Card",
+              "width": "fill_container",
+              "fill": "$card-bg",
+              "cornerRadius": 24,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#0000000D",
+                "offset": {
+                  "x": 0,
+                  "y": 4
+                },
+                "blur": 24
+              },
+              "layout": "vertical",
+              "gap": 20,
+              "padding": [
+                32,
+                24,
+                28,
+                24
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "xLDwX",
+                  "name": "Emoji",
+                  "fill": "$text-primary",
+                  "content": "🎙️",
+                  "textAlign": "center",
+                  "fontFamily": "Noto Sans KR",
+                  "fontSize": 56,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "Pz9dD",
+                  "name": "Axis Chip",
+                  "fill": "$chip-bg",
+                  "cornerRadius": 12,
+                  "padding": [
+                    5,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "viFDk",
+                      "name": "Axis Label",
+                      "fill": "$text-secondary",
+                      "content": "저음 · 따뜻한",
+                      "fontFamily": "Noto Sans KR",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "ks7yk",
+                  "name": "Color Name",
+                  "fill": "$text-primary",
+                  "content": "벨벳 · Velvet",
+                  "textAlign": "center",
+                  "fontFamily": "Noto Sans KR",
+                  "fontSize": 26,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "kb0nC",
+                  "name": "Catchline",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "낮게 깔리면서 따뜻하게 감기는 목소리",
+                  "textAlign": "center",
+                  "fontFamily": "Noto Sans KR",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "i6p0Eo",
+                  "name": "Grid Section",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Ammta",
+                      "name": "Grid Row 1",
+                      "gap": 8,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "f3zQAJ",
+                          "name": "Cell 0",
+                          "opacity": 0.3,
+                          "fill": "#A7C7E7",
+                          "width": 30,
+                          "height": 30
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "DQ20X",
+                          "name": "Cell 1",
+                          "opacity": 0.3,
+                          "fill": "#6FA8DC",
+                          "width": 30,
+                          "height": 30
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "YM8zB",
+                          "name": "Cell 2",
+                          "opacity": 0.3,
+                          "fill": "#B6D7A8",
+                          "width": 30,
+                          "height": 30
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "MhvyJ",
+                          "name": "Cell 3",
+                          "opacity": 0.3,
+                          "fill": "#93C47D",
+                          "width": 30,
+                          "height": 30
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RlRjE",
+                      "name": "Grid Row 2",
+                      "gap": 8,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "ptz44",
+                          "name": "Cell 4",
+                          "opacity": 0.3,
+                          "fill": "#FFD966",
+                          "width": 30,
+                          "height": 30
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "cIUDg",
+                          "name": "Cell 5",
+                          "opacity": 0.3,
+                          "fill": "#F6B26B",
+                          "width": 30,
+                          "height": 30
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "WXShZ",
+                          "name": "Cell 6",
+                          "opacity": 0.3,
+                          "fill": "#E06666",
+                          "width": 30,
+                          "height": 30
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "bPDVP",
+                          "name": "Cell 7",
+                          "opacity": 0.3,
+                          "fill": "#CC4125",
+                          "width": 30,
+                          "height": 30
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "J1jN2C",
+                      "name": "Grid Row 3",
+                      "gap": 8,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "Q5EZEo",
+                          "name": "Cell 8",
+                          "opacity": 0.3,
+                          "fill": "#D5A6BD",
+                          "width": 30,
+                          "height": 30
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "m9p10",
+                          "name": "Cell 9",
+                          "opacity": 0.3,
+                          "fill": "#C27BA0",
+                          "width": 30,
+                          "height": 30
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "w0ojIH",
+                          "name": "Cell 10",
+                          "opacity": 0.3,
+                          "fill": "#B4A7D6",
+                          "width": 30,
+                          "height": 30
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "sKlhF",
+                          "name": "Cell 11",
+                          "opacity": 0.3,
+                          "fill": "#8E7CC3",
+                          "width": 30,
+                          "height": 30
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "DvtU8",
+                      "name": "Grid Row 4",
+                      "gap": 8,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Ne1Su",
+                          "name": "Highlight Cell",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "funrl",
+                              "name": "Ring",
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 18,
+                              "stroke": "$velvet",
+                              "strokeWidth": 2,
+                              "strokeAlignment": "inner",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "KW2AW",
+                                  "name": "Cell Dot",
+                                  "fill": "$velvet",
+                                  "width": 28,
+                                  "height": 28
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "yFdsM",
+                              "name": "You Label",
+                              "fill": "$velvet",
+                              "content": "너",
+                              "fontFamily": "Noto Sans KR",
+                              "fontSize": 10,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "uL3VS",
+                          "name": "Cell 13",
+                          "opacity": 0.3,
+                          "fill": "#A0522D",
+                          "width": 30,
+                          "height": 30
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "e180X",
+                          "name": "Cell 14",
+                          "opacity": 0.3,
+                          "fill": "#6D9EEB",
+                          "width": 30,
+                          "height": 30
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "Jj9fS",
+                          "name": "Cell 15",
+                          "opacity": 0.3,
+                          "fill": "#76A5AF",
+                          "width": 30,
+                          "height": 30
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "LYuQ2",
+                      "name": "Grid Caption",
+                      "fill": "$text-tertiary",
+                      "content": "저음 × 따뜻한 자리",
+                      "textAlign": "center",
+                      "fontFamily": "Noto Sans KR",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "iIVeS",
+                  "name": "Description",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "저음인데 온기가 있어서, 한 마디가 부드럽게 내려앉아.",
+                  "lineHeight": 1.6,
+                  "textAlign": "center",
+                  "fontFamily": "Noto Sans KR",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "ZFEKz",
+                  "name": "Chips Section",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "q1s6Qc",
+                      "name": "Chips Label",
+                      "fill": "$text-tertiary",
+                      "content": "이런 결이 자주 쓰이는 자리",
+                      "fontFamily": "Noto Sans KR",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vHake",
+                      "name": "Chips Row 1",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "PxJzG",
+                          "name": "Chip",
+                          "fill": "$chip-bg",
+                          "cornerRadius": 10,
+                          "padding": [
+                            6,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "zbESr",
+                              "name": "Chip Text",
+                              "fill": "$text-secondary",
+                              "content": "오래 듣고 싶은 내레이션",
+                              "fontFamily": "Noto Sans KR",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "mawIf",
+                          "name": "Chip",
+                          "fill": "$chip-bg",
+                          "cornerRadius": 10,
+                          "padding": [
+                            6,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "JrbTT",
+                              "name": "Chip Text",
+                              "fill": "$text-secondary",
+                              "content": "진심이 필요한 멜로",
+                              "fontFamily": "Noto Sans KR",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "eTp3r",
+                      "name": "Chips Row 2",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "G7LVNn",
+                          "name": "Chip",
+                          "fill": "$chip-bg",
+                          "cornerRadius": 10,
+                          "padding": [
+                            6,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "QJvKZ",
+                              "name": "Chip Text",
+                              "fill": "$text-secondary",
+                              "content": "믿게 되는 서사의 중심",
+                              "fontFamily": "Noto Sans KR",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "tI2WZ",
+                  "name": "Divider",
+                  "fill": "$border",
+                  "width": "fill_container",
+                  "height": 1
+                },
+                {
+                  "type": "text",
+                  "id": "m15OpU",
+                  "name": "Bridge Line",
+                  "fill": "$text-tertiary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "색에 좋고 나쁨은 없어. 그 색으로 무슨 생각을 실을지는 연습이고.",
+                  "lineHeight": 1.6,
+                  "textAlign": "center",
+                  "fontFamily": "Noto Sans KR",
+                  "fontSize": 13,
+                  "fontWeight": "normal",
+                  "fontStyle": "italic"
+                },
+                {
+                  "type": "frame",
+                  "id": "ec5tG",
+                  "name": "CTA Button",
+                  "width": "fill_container",
+                  "height": 52,
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 90,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "$cta-gradient-start",
+                        "position": 0
+                      },
+                      {
+                        "color": "$cta-gradient-end",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "cornerRadius": 14,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Y9Zo3j",
+                      "name": "CTA Label",
+                      "fill": "#FFFFFF",
+                      "content": "acttub에서 무료로 질문 연습 시작 →",
+                      "fontFamily": "Noto Sans KR",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "rbh2M",
+              "name": "Share Button",
+              "width": "fill_container",
+              "height": 50,
+              "fill": "$card-bg",
+              "cornerRadius": 14,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "N7XBX",
+                  "name": "Share Label",
+                  "fill": "$text-primary",
+                  "content": "카드 공유하기",
+                  "fontFamily": "Noto Sans KR",
+                  "fontSize": 15,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "nRTmH",
+              "name": "Retry Button",
+              "width": "fill_container",
+              "height": 42,
+              "cornerRadius": 14,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "pYBiR",
+                  "name": "Retry Label",
+                  "fill": "$text-secondary",
+                  "content": "다시 하기",
+                  "fontFamily": "Noto Sans KR",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "S3ZQ6Y",
+              "name": "Bottom Link",
+              "fill": "$accent",
+              "content": "목소리는 봤지? 이번엔 연기 스타일 MBTI →",
+              "textAlign": "center",
+              "fontFamily": "Noto Sans KR",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "bg": {
+      "type": "color",
+      "value": "#F7F8FA"
+    },
+    "card-bg": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "accent": {
+      "type": "color",
+      "value": "#0A79FB"
+    },
+    "text-primary": {
+      "type": "color",
+      "value": "#1A1C20"
+    },
+    "text-secondary": {
+      "type": "color",
+      "value": "#6B7280"
+    },
+    "text-tertiary": {
+      "type": "color",
+      "value": "#9CA3AF"
+    },
+    "border": {
+      "type": "color",
+      "value": "#E5E7EB"
+    },
+    "chip-bg": {
+      "type": "color",
+      "value": "#F0F1F3"
+    },
+    "velvet": {
+      "type": "color",
+      "value": "#8B2252"
+    },
+    "grid-dim": {
+      "type": "color",
+      "value": "#E0E0E0"
+    },
+    "font": {
+      "type": "string",
+      "value": "Noto Sans KR"
+    },
+    "cta-gradient-start": {
+      "type": "color",
+      "value": "#0A79FB"
+    },
+    "cta-gradient-end": {
+      "type": "color",
+      "value": "#3D9BFF"
+    }
+  },
+  "fileToken": "1e0ad37a-677c-48f8-9724-406d22a1b9d8"
+}

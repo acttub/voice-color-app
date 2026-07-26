@@ -1,0 +1,458 @@
+{
+  "version": "2.14",
+  "children": [
+    {
+      "type": "frame",
+      "id": "XRhhA",
+      "x": 0,
+      "y": 0,
+      "name": "Voice Landing",
+      "clip": true,
+      "width": 390,
+      "fill": "$bg",
+      "layout": "vertical",
+      "gap": 20,
+      "padding": [
+        48,
+        28,
+        32,
+        28
+      ],
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "frame",
+          "id": "vv55t",
+          "name": "Speech Chip",
+          "fill": "$card-bg",
+          "cornerRadius": 20,
+          "effect": [
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "color": "#0000000A",
+              "offset": {
+                "x": 0,
+                "y": 1
+              },
+              "blur": 6
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "color": "#00000008",
+              "offset": {
+                "x": 0,
+                "y": 3
+              },
+              "blur": 12
+            }
+          ],
+          "padding": [
+            8,
+            16
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "Y0jWlC",
+              "name": "Chip Text",
+              "fill": "$text-secondary",
+              "content": "평소 말하듯이 편하게 읽으면 돼.",
+              "fontFamily": "$font-main",
+              "fontSize": 14,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "z86RtU",
+          "name": "Mascot Placeholder",
+          "width": 180,
+          "height": 220,
+          "fill": "#E8EBF0",
+          "cornerRadius": 24,
+          "layout": "vertical",
+          "gap": 8,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "z7Hrx",
+              "name": "Mascot Icon",
+              "fill": "#C0C5CE",
+              "content": "🎤",
+              "fontFamily": "Noto Sans KR",
+              "fontSize": 48,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "a1gT7",
+              "name": "Mascot Label",
+              "fill": "#A0A8B4",
+              "content": "마스코트 (stand)",
+              "fontFamily": "$font-main",
+              "fontSize": 13,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "vVAH1",
+          "name": "Headline Section",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "C0yxXH",
+              "name": "Headline",
+              "fill": "$text-primary",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "한 문장 읽으면\n내 목소리 색이 나와",
+              "lineHeight": 1.4,
+              "textAlign": "center",
+              "fontFamily": "$font-main",
+              "fontSize": 28,
+              "fontWeight": "800"
+            },
+            {
+              "type": "text",
+              "id": "BWobj",
+              "name": "Description",
+              "fill": "$text-secondary",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "배우를 위한 목소리 퍼스널컬러. 음높이 4구간 × 목소리 결 4가지 = 16색 중 네 색을 찾아줘. 점수도 우열도 없어.",
+              "lineHeight": 1.6,
+              "textAlign": "center",
+              "fontFamily": "$font-main",
+              "fontSize": 14
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "cpuFZ",
+          "name": "Color Grid",
+          "layout": "vertical",
+          "gap": 8,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "RWexY",
+              "name": "Row 1",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "fMKTD",
+                  "name": "Swatch 1",
+                  "fill": "#C94C4C",
+                  "width": 60,
+                  "height": 60
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "u4GreB",
+                  "name": "Swatch 2",
+                  "fill": "#E8915A",
+                  "width": 60,
+                  "height": 60
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "WYo7S",
+                  "name": "Swatch 3",
+                  "fill": "#E2B94F",
+                  "width": 60,
+                  "height": 60
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "azqjr",
+                  "name": "Swatch 4",
+                  "fill": "#D4A373",
+                  "width": 60,
+                  "height": 60
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "j962TE",
+              "name": "Row 2",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "S2jeI",
+                  "name": "Swatch 5",
+                  "fill": "#7BAE7F",
+                  "width": 60,
+                  "height": 60
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "uZHgC",
+                  "name": "Swatch 6",
+                  "fill": "#5ABFA1",
+                  "width": 60,
+                  "height": 60
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "h3jTDG",
+                  "name": "Swatch 7",
+                  "fill": "#4DB8CC",
+                  "width": 60,
+                  "height": 60
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "aW5Ik",
+                  "name": "Swatch 8",
+                  "fill": "#5B8DBE",
+                  "width": 60,
+                  "height": 60
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "MCy91",
+              "name": "Row 3",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "K1IJ0",
+                  "name": "Swatch 9",
+                  "fill": "#7B6FA6",
+                  "width": 60,
+                  "height": 60
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "qdvma",
+                  "name": "Swatch 10",
+                  "fill": "#C27BA0",
+                  "width": 60,
+                  "height": 60
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "iVW94",
+                  "name": "Swatch 11",
+                  "fill": "#E89EB5",
+                  "width": 60,
+                  "height": 60
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "vfwr5",
+                  "name": "Swatch 12",
+                  "fill": "#A3C9A8",
+                  "width": 60,
+                  "height": 60
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "E5BWvx",
+              "name": "Row 4",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "SbLLp",
+                  "name": "Swatch 13",
+                  "fill": "#8ECAE6",
+                  "width": 60,
+                  "height": 60
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "xDDxJ",
+                  "name": "Swatch 14",
+                  "fill": "#F4C2A1",
+                  "width": 60,
+                  "height": 60
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "WesoX",
+                  "name": "Swatch 15",
+                  "fill": "#BFA8D9",
+                  "width": 60,
+                  "height": 60
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 14,
+                  "id": "sfRqk",
+                  "name": "Swatch 16",
+                  "fill": "#F0E6C8",
+                  "width": 60,
+                  "height": 60
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "dqwhI",
+          "name": "Grid Caption",
+          "fill": "$text-tertiary",
+          "content": "이 16칸 중 한 칸이 네 자리야",
+          "textAlign": "center",
+          "fontFamily": "$font-main",
+          "fontSize": 13
+        },
+        {
+          "type": "frame",
+          "id": "M472H",
+          "name": "CTA Button",
+          "width": "fill_container",
+          "height": 56,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "enabled": true,
+            "rotation": 90,
+            "size": {
+              "height": 1
+            },
+            "colors": [
+              {
+                "color": "#44C0FD",
+                "position": 0
+              },
+              {
+                "color": "#0355F1",
+                "position": 1
+              }
+            ]
+          },
+          "cornerRadius": 16,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#0A79FB40",
+            "offset": {
+              "x": 0,
+              "y": 4
+            },
+            "blur": 16,
+            "spread": -2
+          },
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "LviLo",
+              "name": "CTA Label",
+              "fill": "#FFFFFF",
+              "content": "🎙️ 한 문장 읽고 내 색 보기",
+              "fontFamily": "$font-main",
+              "fontSize": 17,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "JMbuX",
+          "name": "Privacy Note",
+          "fill": "$text-tertiary",
+          "textGrowth": "fixed-width",
+          "width": "fill_container",
+          "content": "마이크 권한이 필요해요. 목소리만 분석하고, 녹음은 저장하지 않아요.",
+          "lineHeight": 1.5,
+          "textAlign": "center",
+          "fontFamily": "$font-main",
+          "fontSize": 11
+        },
+        {
+          "type": "path",
+          "id": "Tlc8a",
+          "layoutPosition": "absolute",
+          "x": 188,
+          "y": 84,
+          "name": "Bubble Tail",
+          "geometry": "M0 0l7 8 7-8z",
+          "viewBox": [
+            0,
+            0,
+            14,
+            8
+          ],
+          "fill": "$card-bg",
+          "width": 14,
+          "height": 8
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "bg": {
+      "type": "color",
+      "value": "#F7F8FA"
+    },
+    "accent": {
+      "type": "color",
+      "value": "#0A79FB"
+    },
+    "text-primary": {
+      "type": "color",
+      "value": "#1A1D23"
+    },
+    "text-secondary": {
+      "type": "color",
+      "value": "#6B7280"
+    },
+    "text-tertiary": {
+      "type": "color",
+      "value": "#9CA3AF"
+    },
+    "card-bg": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "chip-bg": {
+      "type": "color",
+      "value": "#EEF0F4"
+    },
+    "font-main": {
+      "type": "string",
+      "value": "Noto Sans KR"
+    }
+  },
+  "fileToken": "fab8c47c-6015-4d11-99e5-ee15007f7122"
+}
