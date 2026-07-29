@@ -4,17 +4,15 @@
 
 > 16색 = 톤 4단계 × 질감 4단계. 벨벳·느와르·선샤인·크리스탈은 그중 네 코너다.
 > **카피 정본은 `index.html`** — 이 README가 아니다.
-스택: **정적 프론트 + Vercel 서버리스 함수(Gemini 키 숨김) + (선택) Supabase 집계.** 서버·AWS·도메인 없이 무료.
+스택: **정적 프론트 + Vercel 서버리스 함수(Gemini 키 숨김) + 구글 시트 계측.** 서버·AWS·도메인 없이 무료.
 
 ## 구조 (Vercel 네이티브)
 ```
 subpro/voice-color-app/
 ├─ index.html            # 프론트 (녹음→base64 업로드→카드→PNG 저장)
 ├─ api/
-│  ├─ analyze.js         # /api/analyze : 오디오→Gemini→계열 key (키 숨김·레이트리밋·음원 미저장)
-│  └─ event.js           # /api/event   : 퍼널 집계 (Supabase 없으면 no-op)
+│  └─ analyze.js         # /api/analyze : 오디오→Gemini→계열 key (키 숨김·레이트리밋·음원 미저장)
 ├─ package.json          # 의존성 0개 (Node 18+ 내장 fetch만 씀)
-├─ supabase/schema.sql   # (선택) 집계 테이블
 └─ deploy/RUNBOOK.md     # Vercel 배포 단계별
 ```
 > 의존성이 0개라 `npm install`도 필요 없음 — 함수는 Node 내장 `fetch`만 사용.
@@ -49,7 +47,7 @@ vercel --prod  # 배포 → https://너앱.vercel.app (무료 HTTPS, 공유 링�
 1. **Gemini API 키** 발급 (Google AI Studio, 무료).
 2. **Vercel 로그인** (무료).
 3. `vercel` 명령 실행 + `GEMINI_API_KEY` 환경변수 등록.
-4. (선택) Supabase 집계, 커스텀 도메인.
+4. 구글 시트 계측 수신 상태와 커스텀 도메인 확인.
 5. 정식 오픈 전 음성 수집 동의·개인정보 처리방침 법률 검토.
 6. **카카오 OG 캐시 초기화** — 전에 이 링크를 카톡에 공유한 적이 있으면 "이미지 없음" 상태가 캐시돼 있다. https://developers.kakao.com/tool/clear/og 에 `https://voice.acttub.com/` 를 넣고 초기화. 본인 폰에서 확인하려면 카톡 앱 캐시도 지워야 한다.
 

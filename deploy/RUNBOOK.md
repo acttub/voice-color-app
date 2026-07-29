@@ -7,7 +7,6 @@ AWS·도메인·서버 없이 무료로. 🙋 = 너만, 💻 = 명령 복붙.
 ## 0. 준비물 (🙋)
 - [ ] **Gemini API 키** — [Google AI Studio](https://aistudio.google.com/app/apikey) (무료 티어 있음)
 - [ ] **Vercel 계정** — [vercel.com](https://vercel.com) 이메일/깃허브 로그인 (무료 Hobby)
-- [ ] (선택) Supabase 프로젝트 — 집계 쓸 때만
 
 ## 1. 로컬에서 먼저 확인 (마이크까지 진짜 도는지)
 ```bash
@@ -37,7 +36,6 @@ AWS·도메인·서버 없이 무료로. 🙋 = 너만, 💻 = 명령 복붙.
 |---|---|---|
 | `GEMINI_API_KEY` | ✅ | AI Studio 키 |
 | `GEMINI_MODEL` | ✖ | 기본 `gemini-3.5-flash`. 더 쌈: `gemini-flash-lite-latest`. ⚠️ `gemini-2.5-flash`는 2026-07-21 이 프로젝트 키에서 404 — 되돌리지 말 것 |
-| `SUPABASE_URL` / `SUPABASE_SERVICE_KEY` | ✖ | 집계 쓸 때만 (schema.sql 먼저 실행) |
 
 ## ⚠️ 배포 전/후 확인
 - **Gemini 콜**만 내가 실행검증 못 함(외부 API). `vercel dev`로 로컬에서 한 번 돌려서 카드 나오면 OK. 안 나오면 `api/analyze.js` 상단 주석대로 모델명·응답 필드 대조.

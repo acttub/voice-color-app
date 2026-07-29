@@ -488,24 +488,14 @@ window.addEventListener('popstate',function(e){
 });
 // 탭을 닫거나 뒤로 나갈 때 마이크가 켜진 채 남지 않게 한다
 window.addEventListener('pagehide',function(){ abortRecording(); endSession(); });
-// 계측 실패가 사용자 흐름을 건드리면 안 된다 — try/catch는 async 거부를 못 잡으므로 .catch도 단다
-function log(ev){ try{ fetch('/api/event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:ev})}).catch(function(){}); }catch(e){} }
 
-// 코어(acttub.com)로 나가는 클릭만 따로, 구글 시트에 남긴다.
-// 위 log()와 갈라놓은 이유: acttub.com은 소스 저장소가 특정되지 않아 우리가 계측을 못 붙인다.
-// 여기서 세지 않으면 "보이스 컬러를 보고 코어로 넘어간 사람"이 어디에도 안 남는다.
-// 시트는 link.acttub.com/go 가 쓰는 것과 같은 곳이라 채널이 한 표에 모인다.
-// 리다이렉트로 한 번 태우지 않는 이유: 우리 화면에서 나가는 클릭은 여기서 바로 쏘면 되고,
-// 중간에 페이지를 끼우면 그만큼 사람이 샌다.
 var CORE_TRACK='https://script.google.com/macros/s/AKfycbxmvQWyu-kslgIbVshJolG2KXV_omgT_vcUpmwJljvvYE8MkwUug-WGEhZmWUdU2ErK/exec';
-function trackCore(from,href){
+// 퍼널 이벤트와 코어 이탈을 같은 시트로 보내는 전송 한 곳.
+function sendToSheet(payload){
   // 로컬·프리뷰에서 눌러본 것이 실서비스 기록에 섞이면 그때부터 숫자를 못 믿는다.
   if(!/(^|\.)acttub\.com$/.test(location.hostname)) return;
   try{
-    var q=href.indexOf('?');
-    var body=JSON.stringify({type:'click',at:new Date().toISOString(),from:from,
-      src:q<0?'':href.slice(q), upstream:upstream(), ref:location.origin,
-      click_id:Date.now().toString(36)+Math.random().toString(36).slice(2,7)});
+    var body=JSON.stringify(payload);
     // 곧 페이지를 떠나므로 beacon을 쓴다. 평범한 fetch는 이동하는 순간 취소돼 절반쯤 사라진다.
     // text/plain 이어야 preflight 없이 Apps Script가 받는다.
     // beacon이 false를 내면 "큐에 못 넣었다"는 뜻이라 keepalive fetch로 한 번 더 시도한다.
@@ -513,6 +503,24 @@ function trackCore(from,href){
     if(!(navigator.sendBeacon&&navigator.sendBeacon(CORE_TRACK,blob)))
       fetch(CORE_TRACK,{method:'POST',mode:'no-cors',keepalive:true,body:body}).catch(function(){});
   }catch(e){ /* 기록이 실패해도 사람은 도착해야 한다 */ }
+}
+
+// 환경변수가 없어 열흘 넘게 0건이던 Supabase 경로를 버렸다. 분자인 코어 클릭이 이미 시트에 있으므로
+// 분모인 퍼널 이벤트도 같은 곳에 둬야 전환을 판정할 수 있다.
+function log(ev){
+  sendToSheet({type:'event',app:'voice-color',name:ev,at:new Date().toISOString()});
+}
+
+// 코어(acttub.com)로 나가는 클릭도 같은 시트의 별도 표에 남긴다.
+// acttub.com은 소스 저장소가 특정되지 않아 우리가 계측을 못 붙인다. 여기서 세지 않으면
+// "보이스 컬러를 보고 코어로 넘어간 사람"이 어디에도 안 남는다.
+// 리다이렉트로 한 번 태우지 않는 이유: 우리 화면에서 나가는 클릭은 여기서 바로 쏘면 되고,
+// 중간에 페이지를 끼우면 그만큼 사람이 샌다.
+function trackCore(from,href){
+  var q=href.indexOf('?');
+  sendToSheet({type:'click',at:new Date().toISOString(),from:from,
+    src:q<0?'':href.slice(q), upstream:upstream(), ref:location.origin,
+    click_id:Date.now().toString(36)+Math.random().toString(36).slice(2,7)});
 }
 
 // 결과 보관 — 새로고침·뒤로가기로 카드가 날아가지 않게. 열거형 3개 + 문항 응답 여부만 담는다(음원·개인정보 없음).
@@ -939,7 +947,7 @@ document.getElementById('cta').addEventListener('click',function(){
   trackCore('voice',this.href);
   log('cta_click'); if(lastKey) log('cta_'+lastKey);
 });
-// acti 크로스링크 클릭 — Supabase 집계가 살면 "acttub로 안 간 사람 중 몇이 acti로 남는가"가 보인다
+// acti 크로스링크 클릭 — 시트에서 "acttub로 안 간 사람 중 몇이 acti로 남는가"를 본다
 var moreActi=document.getElementById('more-acti');
 moreActi.href=withUpstream(moreActi.href);   // 원 채널을 acti 쪽에도 그대로 실어 보낸다
 moreActi.addEventListener('click',function(){
