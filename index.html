@@ -35,6 +35,10 @@
      다크가 채택되면 DESIGN.md에 토큰으로 먼저 추가된 뒤 여기로 내려온다. -->
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f2f4f6">
+<!-- brand/ 생성물 (tools/subproject-sync-brand.py). 직접 고치지 않는다 —
+     값을 바꾸려면 brand/DESIGN.md를 고치고 다시 동기화한다.
+     3단 티어 셸(.tier-root/.tier-shell) + safe-area·44px 탭 타겟 하드닝이 여기서 온다. -->
+<link rel="stylesheet" href="src/brand/responsive-base.css">
 <style>
   :root {
     --bg:#f2f4f6; --surface:#fff; --surface-sub:#f9fafb;
@@ -45,14 +49,25 @@
     --shadow:0 2px 8px rgba(0,0,0,.08);
   }
   *{box-sizing:border-box}
-  body{background:var(--bg);color:var(--ink);margin:0;padding:48px 20px 80px;
+  /* 화면에 실제로 쓰인 글자만 서브셋(build-fonts.py). 문구를 고치면 다시 돌린다.
+     이 브랜드의 가장 얇은 굵기는 500이다(Regular 파일이 없다). */
+  @font-face{font-family:Pretendard;font-style:normal;font-weight:500;
+    font-display:swap;src:url(/fonts/pretendard-500.woff2) format("woff2")}
+  @font-face{font-family:Pretendard;font-style:normal;font-weight:600;
+    font-display:swap;src:url(/fonts/pretendard-600.woff2) format("woff2")}
+  @font-face{font-family:Pretendard;font-style:normal;font-weight:700;
+    font-display:swap;src:url(/fonts/pretendard-700.woff2) format("woff2")}
+  body{background:var(--bg);color:var(--ink);margin:0;padding:48px 0 80px;
     font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",-apple-system,sans-serif;
     font-size:15px;line-height:1.6}
-  .wrap{max-width:480px;margin:0 auto}
+  /* 폭 상한·좌우 여백은 src/brand/responsive-base.css의 .tier-shell이 맡는다(phone 100%·tablet 560·desktop 760).
+     여기서 480px을 다시 고정하면 데스크톱에서 좁은 기둥으로 되돌아간다. */
   .screen{display:none}.screen.on{display:block}
   h1{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.34;margin:0 0 12px;word-break:keep-all}
   .lead{color:var(--ink-2);margin:0 0 4px;word-break:keep-all}
   .note{color:var(--ink-3);font-size:13px;margin:16px 0 0}
+  /* 고지 안의 상세 링크. 탭 타겟 44px을 지키되 시각적으로 커지지 않게 세로 패딩만 준다 */
+  .note-link{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-mark);text-decoration:underline;text-underline-offset:2px}
   .step{font-size:13px;font-weight:600;color:var(--accent-mark);margin:0 0 12px}
   .hint{font-size:13px;color:var(--ink-3);margin:10px 0 0;line-height:1.5;word-break:keep-all}
   .eyebrow{font-size:13px;font-weight:600;color:var(--accent-mark);margin:0 0 12px}
@@ -71,6 +86,12 @@
   .btn.ghost{background:var(--surface-sub);color:var(--ink-2)}
   .btn.ghost:hover,.btn.ghost:active{background:var(--line);color:var(--ink-2)}
   .btn+.btn{margin-top:10px}
+  /* acti 크로스링크 — 다시하기보다 더 약한 텍스트 링크. 고강조 액션은 acttub CTA 하나뿐이라는 위계를 지킨다 */
+  /* 44px 탭 타겟을 flex 가운데정렬로 확보한다 — 배경·패딩을 더하면 acttub CTA와
+     경쟁하는 것처럼 커 보이므로, 보이는 글자 크기는 그대로 두고 히트박스만 넓힌다. */
+  .more{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:16px;font-size:13px;font-weight:600;color:var(--ink-3);text-decoration:none;word-break:keep-all}
+  .more:hover,.more:active{color:var(--accent)}
+  .more b{color:var(--ink-2)}
   :focus-visible{outline:2px solid var(--accent-mark);outline-offset:2px;border-radius:12px}
   .prompt-box{background:var(--surface-sub);border-radius:12px;padding:18px;margin:0 0 20px}
   .prompt-box .q{font-size:13px;color:var(--ink-3);margin:0 0 6px}
@@ -184,7 +205,8 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="tier-root">
+<div class="tier-shell">
   <section id="s-landing" class="screen on">
     <div class="hero">
       <!-- 캐릭터는 2026-07-26에 뺐다. 이 한 줄은 캐릭터 없이도 유효해서 남긴다 -->
@@ -195,7 +217,9 @@
     <div class="grid-wrap"><div class="grid grid--all" id="l-grid"></div>
       <p class="grid-legend">벨벳 · 카라멜 · 데님 · 허니 · 민트 · 크리스탈 …<br>이 16칸 중 한 칸이 네 자리야</p></div>
     <button class="btn" id="go-record">🎙️ 한 문장 읽고 내 색 보기</button>
-    <p class="note">마이크 권한이 필요해요. 목소리만 분석하고, 녹음은 저장하지 않아요.</p>
+    <!-- 고지는 사실대로 쓴다. "저장하지 않는다"만 적으면 전송 사실이 가려진다 —
+         녹음은 분석을 위해 구글(Gemini) 서버로 나가고, 그 서버는 국내에 없다. -->
+    <p class="note">마이크 권한이 필요해요. 녹음은 <b>따로 저장하지 않지만</b>, 분석을 위해 구글 AI 서버로 전송돼요(해외). <a href="/privacy.html" class="note-link">어떻게 쓰이나요</a></p>
   </section>
 
   <section id="s-record" class="screen">
@@ -206,7 +230,7 @@
     </div>
     <div class="prompt-box"><p class="q">이 문장을 소리 내어 읽어줘</p><p class="s" id="prompt-sentence">—</p>
       <button class="mini" id="re-pick" type="button">다른 문장으로</button></div>
-    <p class="hint">문장 내용은 결과에 반영되지 않아 — <b>목소리만</b> 본다. 편하게 한 문장 읽으면 돼. (녹음은 저장 안 해)</p>
+    <p class="hint">문장 내용은 결과에 반영되지 않아 — <b>목소리만</b> 본다. 편하게 한 문장 읽으면 돼. (녹음은 분석에만 쓰고 따로 저장하지 않아)</p>
     <div class="timer idle" id="timer">0.0s</div>
     <div class="meter idle" id="meter"><i id="level"></i></div>
     <div style="height:20px"></div>
@@ -244,6 +268,9 @@
     <div style="height:14px"></div>
     <button class="btn second" id="r-save">카드 공유하기</button>
     <button class="btn ghost" id="r-again">다시 하기</button>
+    <!-- 크로스링크: acttub 전환이 아직인 사람이 이탈 대신 우리 생태계(acti→다시 acttub)에 남게.
+         텍스트 링크라 acttub CTA와 경쟁하지 않는다. utm으로 voice→acti 유입을 따로 본다. -->
+    <a class="more" id="more-acti" href="https://acti.acttub.com/?utm_source=voice-color&utm_medium=result_card&utm_campaign=voice2acti" target="_blank" rel="noopener">목소리는 봤지? 이번엔 <b>연기 스타일 MBTI</b> →</a>
     <!-- 캡션은 정체성이 아니라 공유 도구라 카드 밖으로 뺐다.
          버튼 두 개 사이에 끼우면 짝이 갈라져 보여서 아래에 둔다. -->
     <div class="caption"><b>공유 캡션</b> · <span id="r-caption">—</span>
@@ -259,6 +286,7 @@
     </div>
     <p class="ask__done" id="ask-done" hidden>고마워 🙏</p>
   </section>
+</div>
 </div>
 
 <script>
@@ -418,6 +446,20 @@ function renderGrid(el,activeKey){
 var lastKey=null, lastSpoon="";  // 저장 이미지용 마지막 결과
 var CTA_BASE='https://acttub.com/?utm_source=voice-color&utm_medium=result_card&utm_campaign=voice2act';
 
+// 인바운드 채널 승계 — link-hub·인스타 등에서 utm_source를 달고 들어온 사람이
+// acttub/acti로 넘어갈 때 그 채널을 잃지 않게 한다. voice-color-app 자신의
+// utm_source(=voice-color)는 그대로 두고, 원 채널은 utm_term에 따로 싣는다.
+var UPSTREAM_KEY='vc_upstream';
+(function captureUpstream(){
+  try{
+    if(sessionStorage.getItem(UPSTREAM_KEY)) return;   // 세션 안에서는 최초 진입 값만 쓴다
+    var src=new URLSearchParams(location.search).get('utm_source');
+    if(src) sessionStorage.setItem(UPSTREAM_KEY,src);
+  }catch(e){}
+})();
+function upstream(){ try{ return sessionStorage.getItem(UPSTREAM_KEY)||''; }catch(e){ return ''; } }
+function withUpstream(href){ var u=upstream(); return u?href+'&utm_term='+encodeURIComponent(u):href; }
+
 function show(id){var xs=document.querySelectorAll('.screen');for(var i=0;i<xs.length;i++)xs[i].classList.remove('on');document.getElementById(id).classList.add('on');
   // 화면을 바꾸면 스크롤도 위로. 결과에서 아래까지 내려본 뒤 '다시 하기'를 누르면
   // 랜딩이 중간부터 보여서 화면이 안 바뀐 것처럼 읽힌다.
@@ -462,7 +504,7 @@ function trackCore(from,href){
   try{
     var q=href.indexOf('?');
     var body=JSON.stringify({type:'click',at:new Date().toISOString(),from:from,
-      src:q<0?'':href.slice(q), ref:location.origin,
+      src:q<0?'':href.slice(q), upstream:upstream(), ref:location.origin,
       click_id:Date.now().toString(36)+Math.random().toString(36).slice(2,7)});
     // 곧 페이지를 떠나므로 beacon을 쓴다. 평범한 fetch는 이동하는 순간 취소돼 절반쯤 사라진다.
     // text/plain 이어야 preflight 없이 Apps Script가 받는다.
@@ -699,7 +741,7 @@ function renderResult(data){
     cell ? '16색 중 '+TONES[cell.r]+' × '+TEXTURES_LONG[cell.c] : '';
   // 어떤 색이 가입으로 이어지는지 acttub 쪽에서 분해할 수 있게 계열을 UTM에 싣는다
   var cta=document.getElementById('cta');
-  cta.href=CTA_BASE+'&utm_content='+encodeURIComponent(data.series);
+  cta.href=withUpstream(CTA_BASE+'&utm_content='+encodeURIComponent(data.series));
   show('s-result');
   // push가 아니라 replace다 — 결과에서 뒤로 누르면 녹음 화면이 아니라 랜딩으로 가야 한다
   markScreen('s-result',false);
@@ -896,6 +938,12 @@ document.getElementById('r-copy').addEventListener('click',copyCaption);
 document.getElementById('cta').addEventListener('click',function(){
   trackCore('voice',this.href);
   log('cta_click'); if(lastKey) log('cta_'+lastKey);
+});
+// acti 크로스링크 클릭 — Supabase 집계가 살면 "acttub로 안 간 사람 중 몇이 acti로 남는가"가 보인다
+var moreActi=document.getElementById('more-acti');
+moreActi.href=withUpstream(moreActi.href);   // 원 채널을 acti 쪽에도 그대로 실어 보낸다
+moreActi.addEventListener('click',function(){
+  log('acti_click'); if(lastKey) log('acti_'+lastKey);
 });
 
 // 얼굴 대신 목소리 — 만든 이유가 됐는지 확인하는 한 줄. 건너뛸 수 있다.

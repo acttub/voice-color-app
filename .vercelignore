@@ -1,4 +1,6 @@
 assets-src/
+build-fonts.py
+# 폰트 서브셋 생성 스크립트 — 배포 산출물이 아니다(fonts/*.woff2만 서빙하면 된다).
 # pen.dev 디자인 소스와 그 export — repo에는 두되 배포엔 올리지 않는다.
 # 안 막으면 voice.acttub.com/design/voice-result.generated.html 로 목업이 그대로 열린다.
 design/

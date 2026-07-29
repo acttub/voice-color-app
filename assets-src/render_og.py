@@ -14,10 +14,13 @@
 
 from PIL import Image, ImageDraw, ImageFont
 import os
+import pathlib
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(SRC)
-BRAND = "/Users/coo/Soma/brand"
+# 로고·Pretendard otf 원본은 이 저장소에 없다(공개 repo라 절대경로도 커밋하지 않는다).
+# 환경변수로 경로를 주거나, 상위 볼트의 기본 위치를 쓴다.
+BRAND = str(pathlib.Path(os.environ.get("BRAND_DIR") or (pathlib.Path(SRC) / ".." / ".." / ".." / "brand")).expanduser().resolve())
 
 W, H = 1200, 630
 SAFE_TOP, SAFE_BOTTOM = 80, 550          # 카카오 2:1 크롭 + 여백 감안한 안전 영역
