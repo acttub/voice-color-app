@@ -127,9 +127,10 @@ module.exports = async (req, res) => {
         const storedAt = new Date().toISOString();
         const id = crypto.randomUUID();
         const basePath = `voice/${storedAt.slice(0, 10)}/${id}`;
-        // Blob의 public은 UUID를 모르면 URL을 추측하기 어렵다는 뜻일 뿐, 진짜 비공개가 아니다.
+        // 배우 목소리라 URL 추측 난이도에 기대지 않는다 — @vercel/blob 2.4 는
+        // access:"private" 을 지원하고, 그건 읽을 때 토큰을 요구한다.
         // 객체에는 IP·User-Agent·쿠키·사용자 파일명 등 개인 식별값을 넣지 않는다.
-        const options = { access: "public", addRandomSuffix: false };
+        const options = { access: "private", addRandomSuffix: false };
         await put(`${basePath}.webm`, Buffer.from(audio, "base64"), { ...options, contentType: mime });
         await put(`${basePath}.json`, JSON.stringify({
           storedAt,
