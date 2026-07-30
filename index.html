@@ -70,6 +70,17 @@
   .note-link{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-mark);text-decoration:underline;text-underline-offset:2px}
   .step{font-size:13px;font-weight:600;color:var(--accent-mark);margin:0 0 12px}
   .hint{font-size:13px;color:var(--ink-3);margin:10px 0 0;line-height:1.5;word-break:keep-all}
+  .store-consent{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:10px;
+    min-height:44px;margin:0 0 10px;padding:8px 10px;background:var(--surface-sub);border-radius:12px;
+    color:var(--ink-2);font-size:13px;line-height:1.45;word-break:keep-all;cursor:pointer}
+  .store-consent input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .store-consent__box{position:relative;width:20px;height:20px;border:2px solid var(--ink-3);border-radius:5px;background:var(--surface)}
+  .store-consent input:checked+.store-consent__box{border-color:var(--accent);background:var(--accent)}
+  .store-consent input:checked+.store-consent__box::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .store-consent input:focus-visible{outline:0}
+  .store-consent input:focus-visible+.store-consent__box{outline:2px solid var(--accent-mark);outline-offset:2px}
+  .store-consent__secondary{display:block;color:var(--ink-3);font-size:11px}
   .eyebrow{font-size:13px;font-weight:600;color:var(--accent-mark);margin:0 0 12px}
   .sub{color:var(--ink-3);font-size:14px;margin:8px 0 0}
   .card{background:var(--surface);border-radius:16px;padding:26px 22px;box-shadow:var(--shadow)}
@@ -320,6 +331,28 @@
 
 <script>
 "use strict";
+fetch('/api/store-status',{cache:'no-store'}).then(function(r){
+  if(!r.ok)return null;
+  return r.json();
+}).then(function(data){
+  if(!data||data.enabled!==true)return;
+  var tog=document.getElementById('rec-toggle');
+  if(!tog||document.getElementById('store-consent'))return;
+  var label=document.createElement('label');
+  label.className='store-consent';label.htmlFor='store-consent';
+  var input=document.createElement('input');
+  input.type='checkbox';input.id='store-consent';
+  var box=document.createElement('span');
+  box.className='store-consent__box';box.setAttribute('aria-hidden','true');
+  var copy=document.createElement('span');
+  copy.textContent='이 녹음을 서비스 개선에 써도 좋습니다';
+  var secondary=document.createElement('span');
+  secondary.className='store-consent__secondary';
+  secondary.textContent='(선택 — 체크 안 해도 결과는 나옵니다)';
+  copy.appendChild(secondary);label.appendChild(input);label.appendChild(box);label.appendChild(copy);
+  tog.parentNode.insertBefore(label,tog);
+}).catch(function(){});
+
 var SERIES = {
   // 저음
   velvet:{emoji:"🎙️",axis:"저음 · 따뜻한",name:"벨벳 · Velvet",catch:"낮게 깔리면서 따뜻하게 감기는 목소리",
@@ -778,6 +811,7 @@ async function onRecordingStop(){
   var my=recSession;              // **onstop 진입 시점의 session이 아니라 녹음 시작 때 받은 번호**다
   var blob=new Blob(chunks,{type:(recorder&&recorder.mimeType)||'audio/webm'});
   var mime=blob.type||'audio/webm';
+  var durationSec=Math.round(elapsed*10)/10;
   teardown();
   // stop()을 누른 직후 뒤로가기로 취소됐으면 여기서 끝낸다 — 버린 녹음이 분석 화면을 띄우면 안 된다
   if(my!==session) return;
@@ -788,7 +822,9 @@ async function onRecordingStop(){
     var pitchHz = pitches.length>=5 ? Math.round(median(pitches)) : null;
     var b64=await blobToBase64(blob);
     if(my!==session) return;      // 변환 중에 뒤로가기로 떠났다
-    var opt={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio:b64,mime:mime,pitchHz:pitchHz})};
+    var consentEl=document.getElementById('store-consent');
+    var consent=consentEl?consentEl.checked:false;
+    var opt={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio:b64,mime:mime,pitchHz:pitchHz,consent:consent,durationSec:durationSec})};
     // 응답이 안 오면 점 세 개가 영원히 뛴다 — 실패로 떨어뜨려 다시 시도할 수 있게 한다.
     // 시계는 **fetch를 실제로 시작한 뒤부터** 잰다(base64 변환까지 포함하면 느린 폰이 억울하게 끊긴다).
     try{

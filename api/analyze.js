@@ -1,6 +1,6 @@
 // 보이스 컬러 — Vercel 서버리스 함수 (/api/analyze)
 // 브라우저가 보낸 base64 오디오를 Gemini로 분석하고 계열/지역/속도 key만 반환.
-// 키 숨김 · 음원 미저장(메모리만) · 베스트에포트 레이트리밋.
+// 키 숨김 · 명시적 동의와 기능 플래그가 모두 있을 때만 음원 저장 · 베스트에포트 레이트리밋.
 // 모델은 시간 지나면 단종 — 404 나면 GET /v1beta/models 로 목록 확인 후 GEMINI_MODEL 교체.
 // ⚠️ 2026-07-21: 이 프로젝트의 키로 gemini-2.5-flash를 부르면
 //    "This model is no longer available to new users" 404가 났다 → 앱이 전부 '분석 실패'였다.
@@ -11,6 +11,9 @@
 //    (공식 문서상 오디오 입력·구조화 출력을 지원하는 GA 모델이라는 것까지만 확인.)
 //    더 싼 대안: gemini-flash-lite-latest.
 "use strict";
+
+const crypto = require("crypto");
+const { put } = require("@vercel/blob");
 
 // 16색 = 톤 4단계(저음/중저음/중고음/고음) × 질감 4단계(따뜻/부드러움/또렷/서늘)
 const SERIES = [
@@ -90,6 +93,9 @@ module.exports = async (req, res) => {
     const audio = body.audio;
     const mime = body.mime || "audio/webm";
     const pitchHz = Number(body.pitchHz) > 0 ? Math.round(Number(body.pitchHz)) : null;
+    const consent = body.consent === true;
+    const rawDurationSec = Number(body.durationSec);
+    const durationSec = Number.isFinite(rawDurationSec) ? rawDurationSec : null;
     if (!audio) return res.status(400).json({ error: "no_audio" });
 
     const model = process.env.GEMINI_MODEL || "gemini-3.5-flash";
@@ -114,7 +120,32 @@ module.exports = async (req, res) => {
       data && data.candidates && data.candidates[0] &&
       data.candidates[0].content && data.candidates[0].content.parts &&
       data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-    return res.status(200).json(sanitize(JSON.parse(text || "{}")));
+    const result = sanitize(JSON.parse(text || "{}"));
+
+    if (process.env.SUBPRO_STORE_ENABLED === "1" && consent === true) {
+      try {
+        const storedAt = new Date().toISOString();
+        const id = crypto.randomUUID();
+        const basePath = `voice/${storedAt.slice(0, 10)}/${id}`;
+        // Blob의 public은 UUID를 모르면 URL을 추측하기 어렵다는 뜻일 뿐, 진짜 비공개가 아니다.
+        // 객체에는 IP·User-Agent·쿠키·사용자 파일명 등 개인 식별값을 넣지 않는다.
+        const options = { access: "public", addRandomSuffix: false };
+        await put(`${basePath}.webm`, Buffer.from(audio, "base64"), { ...options, contentType: mime });
+        await put(`${basePath}.json`, JSON.stringify({
+          storedAt,
+          mime,
+          durationSec,
+          series: result.series,
+          region: result.region,
+          tempo: result.tempo,
+          app: "voice-color-app"
+        }), { ...options, contentType: "application/json" });
+      } catch (storageError) {
+        console.error("consented recording storage failed", storageError);
+      }
+    }
+
+    return res.status(200).json(result);
   } catch (e) {
     return res.status(502).json({ error: "analyze_failed" });
   }
