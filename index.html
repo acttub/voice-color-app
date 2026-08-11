@@ -568,15 +568,30 @@ var CTA_BASE='https://acttub.com/?utm_source=voice-color&utm_medium=result_card&
 // acttub/acti로 넘어갈 때 그 채널을 잃지 않게 한다. voice-color-app 자신의
 // utm_source(=voice-color)는 그대로 두고, 원 채널은 utm_term에 따로 싣는다.
 var UPSTREAM_KEY='vc_upstream';
+// 광고 소재는 원 채널(utm_source)로 안 갈린다 — 그건 채널 이름(instagram)일 뿐이고
+// 소재는 medium·campaign·content 에 있다. CTA_BASE 의 기존 슬롯은 다 차 있고
+// utm_content 는 진단 시리즈가 쓰고 있어, 아무도 안 쓰는 utm_id 한 칸에 이어 붙인다.
+var AD_ID_KEY='vc_ad_id';
 (function captureUpstream(){
   try{
     if(sessionStorage.getItem(UPSTREAM_KEY)) return;   // 세션 안에서는 최초 진입 값만 쓴다
-    var src=new URLSearchParams(location.search).get('utm_source');
+    var params=new URLSearchParams(location.search);
+    var src=params.get('utm_source');
     if(src) sessionStorage.setItem(UPSTREAM_KEY,src);
+    var ad=['utm_medium','utm_campaign','utm_content']
+      .map(function(k){ return (params.get(k)||'').trim(); })
+      .filter(Boolean).join('-');
+    if(ad) sessionStorage.setItem(AD_ID_KEY,ad);
   }catch(e){}
 })();
 function upstream(){ try{ return sessionStorage.getItem(UPSTREAM_KEY)||''; }catch(e){ return ''; } }
-function withUpstream(href){ var u=upstream(); return u?href+'&utm_term='+encodeURIComponent(u):href; }
+function adId(){ try{ return sessionStorage.getItem(AD_ID_KEY)||''; }catch(e){ return ''; } }
+function withUpstream(href){
+  var u=upstream(), a=adId();
+  if(u) href+='&utm_term='+encodeURIComponent(u);
+  if(a) href+='&utm_id='+encodeURIComponent(a);
+  return href;
+}
 
 function show(id){var xs=document.querySelectorAll('.screen');for(var i=0;i<xs.length;i++)xs[i].classList.remove('on');document.getElementById(id).classList.add('on');
   // 화면을 바꾸면 스크롤도 위로. 결과에서 아래까지 내려본 뒤 '다시 하기'를 누르면
