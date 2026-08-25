@@ -648,7 +648,7 @@ function sendToSheet(payload){
 // 열흘을 날렸다). 그래서 시트를 건드리지 않고 클라이언트에서 방문당 1회로 묶는다.
 // read.acttub.com의 app/tracking.js가 같은 방식(sessionStorage 세션당 1회)을 쓴다.
 // 다만 거기는 전부 dedupe하고 _again이 없다 — 함수 이름은 갈릴 수 있으니 방식만 참고할 것.
-var SESSION_ONCE=['landing_view','result_view','cta_click'];  // 세션 단위 지표
+var SESSION_ONCE=['visit','landing_view','result_view','cta_click'];  // 세션 단위 지표
 var sentThisDoc={};   // sessionStorage가 막힌 환경(사파리 프라이빗 등)에서도 문서 안 중복은 막는다
 
 // 소유자가 실서비스에서 직접 테스트한 것이 판정 표본에 섞이면 분모를 못 믿는다. 세션·방문자
@@ -695,6 +695,16 @@ function log(ev){
   if(SESSION_ONCE.indexOf(ev)>=0 && !claimOnce(ev)) name=ev+'_again';
   sendToSheet({type:'event',app:isQa()?'voice-color-qa':'voice-color',name:name,at:new Date().toISOString()});
 }
+
+// 방문 1건. GA4가 analytics_storage:'denied'로 돌아 사람을 못 세므로, ops의 서브프로젝트
+// 방문자 칸은 이 이벤트 하나에 걸려 있다(read.acttub.com도 같은 이름을 쓴다).
+//
+// 아래 진입 계측(landing_view)이 아니라 여기서 쏘는 이유: 그 사이의 초기화가 던지면
+// 방문이 통째로 사라진다. 방문은 "화면이 떴나"가 아니라 "도착했나"라서, 로그 장치가
+// 준비된 시점에 바로 남긴다. landing_view는 랜딩이 실제로 그려졌음을 뜻하므로 그대로 둔다.
+//
+// SESSION_ONCE라 한 방문에 1건이고, 같은 세션의 새로고침은 visit_again으로 따로 나간다.
+log('visit');
 
 // 코어(acttub.com)로 나가는 클릭도 같은 시트의 별도 표에 남긴다.
 // acttub.com은 소스 저장소가 특정되지 않아 우리가 계측을 못 붙인다. 여기서 세지 않으면
