@@ -22,34 +22,50 @@ const SERIES = [
   "honey","cotton","soda","mint",           // 중고음
   "sunshine","marshmallow","sparkle","crystal" // 고음
 ];
+const TONE = ["low","mid_low","mid_high","high"];          // 저음·중저음·중고음·고음 (SERIES 4칸 묶음 순서)
+const TEXTURE = ["warm","soft","clear","cool"];            // 따뜻·부드러움·또렷·서늘 (묶음 안 순서)
 const REGION = ["seoul","gyeonggi","gyeongsang","jeolla","gangwon","chungcheong"];
 const TEMPO = ["very_slow","slow","normal","fast","very_fast"];
 
 const RESPONSE_SCHEMA = {
   type: "OBJECT",
   properties: {
+    // 톤과 질감을 따로 먼저 고르게 한다. 16칸을 한 번에 고르게 하면 한 칸(민트)으로 쏠렸다
+    // (2026-12 기준 7일 결과 110건 중 45건). series는 아래 sanitize에서 두 축으로 다시 맞춘다.
+    tone: { type: "STRING", enum: TONE },
+    texture: { type: "STRING", enum: TEXTURE },
     series: { type: "STRING", enum: SERIES },
     region: { type: "STRING", enum: REGION },
     tempo: { type: "STRING", enum: TEMPO },
     confidence: { type: "STRING", enum: ["low", "medium", "high"] }
   },
-  required: ["series", "region", "tempo"]
+  required: ["tone", "texture", "series", "region", "tempo"]
 };
 
 function buildPrompt(pitchHz) {
   return [
     "너는 배우의 목소리를 '퍼스널컬러'처럼 분류하는 도우미다. 첨부 오디오를 듣고 판단한다.",
     "",
-    "1) series(16색) = 톤 4단계 × 질감 4단계. 아래에서 하나 고른다(성별 무관, 귀로 들리는 인상 기준):",
+    "1) tone(톤) 먼저: low(저음)·mid_low(중저음)·mid_high(중고음)·high(고음) 중 하나. 성별 무관, 귀로 들리는 높이 기준.",
+    "",
+    "2) texture(질감) 따로: 아래 정의로만 고른다. 톤과 섞어서 판단하지 않는다.",
+    "  warm(따뜻) = 숨이 섞이고 둥글다. 정이 느껴지고 감정 온도가 높다.",
+    "  soft(부드러움) = 힘이 덜 들어가 말끝이 무르고 가볍게 흘러간다.",
+    "  clear(또렷) = 자음과 말끝이 선명하고 힘 있게 앞으로 뻗는다.",
+    "  cool(서늘) = 감정 온도가 낮다. 건조하고 담담해서 거리감이 느껴진다.",
+    "  주의: 대부분 사람은 문장을 또박또박 정돈해서 읽는다. '깔끔하게 읽었다'는 이유로 cool을 고르지 않는다.",
+    "  cool은 건조함·거리감이 분명할 때만 고른다. 정돈된 발음 자체는 clear에 가깝다.",
+    "",
+    "3) series(16색) = 위 tone × texture가 만나는 칸:",
     "  톤 저음:   따뜻=velvet, 부드러움=oak, 또렷=bronze, 서늘=noir",
     "  톤 중저음: 따뜻=caramel, 부드러움=latte, 또렷=denim, 서늘=steel",
     "  톤 중고음: 따뜻=honey, 부드러움=cotton, 또렷=soda, 서늘=mint",
     "  톤 고음:   따뜻=sunshine, 부드러움=marshmallow, 또렷=sparkle, 서늘=crystal",
     "",
-    "2) region(지역 억양) = 발음·억양으로 추정. 서울/표준에 가까우면 seoul.",
+    "4) region(지역 억양) = 발음·억양으로 추정. 서울/표준에 가까우면 seoul.",
     "  seoul, gyeonggi, gyeongsang(경상), jeolla(전라), gangwon(강원), chungcheong(충청) 중 하나.",
     "",
-    "3) tempo(말속도) = very_slow, slow, normal, fast, very_fast 중 하나.",
+    "5) tempo(말속도) = very_slow, slow, normal, fast, very_fast 중 하나.",
     "",
     (pitchHz ? "참고: 측정된 평균 피치 약 " + pitchHz + "Hz (낮을수록 저음). 톤 판정에 참고하되 최종은 전체 인상으로 정한다." : ""),
     "",
@@ -73,8 +89,11 @@ function limited(ip) {
 }
 
 function sanitize(p) {
+  // tone·texture가 둘 다 정상이면 그 교차 칸이 정답이다(모델이 series를 어긋나게 적어도 두 축을 따른다).
+  const ti = TONE.indexOf(p && p.tone), xi = TEXTURE.indexOf(p && p.texture);
+  const crossed = ti >= 0 && xi >= 0 ? SERIES[ti * 4 + xi] : null;
   return {
-    series: SERIES.includes(p && p.series) ? p.series : "velvet",
+    series: crossed || (SERIES.includes(p && p.series) ? p.series : "velvet"),
     region: REGION.includes(p && p.region) ? p.region : "seoul",
     tempo: TEMPO.includes(p && p.tempo) ? p.tempo : "normal"
   };
