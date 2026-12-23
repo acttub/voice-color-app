@@ -187,6 +187,10 @@
   .spoon{font-size:13px;color:var(--ink-3);margin:0}
   .divider{height:1px;background:var(--line);margin:20px 0;border:0}
   .bridge{font-size:14px;color:var(--ink);font-weight:600;margin:0 0 14px;word-break:keep-all}
+  .line{background:var(--surface-sub);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+  .line__label{font-size:13px;font-weight:600;color:var(--ink-3);margin:0 0 6px}
+  .line__text{font-size:17px;font-weight:700;line-height:1.5;color:var(--ink);margin:0 0 6px;word-break:keep-all}
+  .line__hint{font-size:13px;color:var(--ink-3);margin:0}
   .caption{background:var(--surface-sub);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink-3);margin:0;word-break:keep-all}
   .caption b{color:var(--ink-2);font-weight:600}
   /* 보조 액션(캡션 복사·문장 다시 뽑기). 폰에서 누르는 버튼이라 다른 버튼과 같이 44px를 지킨다 —
@@ -352,7 +356,13 @@
       <p class="catch" id="r-catch">—</p>
       <hr class="divider">
       <p class="bridge">색에 좋고 나쁨은 없어. 그 색으로 무슨 생각을 실을지는 연습이고.</p>
-      <a class="btn" id="cta" href="https://acttub.com/?utm_source=voice-color&utm_medium=result_card&utm_campaign=voice2act" target="_blank" rel="noopener">acttub에서 무료로 질문 연습 시작 →</a>
+      <!-- 색에서 바로 연습으로 잇는 한 줄. 대사는 색마다 하나(LINES), 앱에서 읽어 보게 한다. -->
+      <div class="line" id="r-line-wrap" hidden>
+        <p class="line__label">네 색에 어울리는 대사</p>
+        <p class="line__text" id="r-line">—</p>
+        <p class="line__hint">앱에서 이 대사를 읽고 코칭 받아 봐.</p>
+      </div>
+      <a class="btn" id="cta" href="https://abr.ge/9k7q1qd" target="_blank" rel="noopener">이 목소리로 대사 한 줄 읽어 보기 →</a>
       <!-- 격자와 설명은 첫 결과·코어 CTA 다음에 이어 읽는다. -->
       <div class="grid-wrap"><div class="grid grid--mine" id="r-grid"></div>
         <p class="grid-legend" id="r-where">—</p></div>
@@ -562,14 +572,35 @@ function renderGrid(el,activeKey){
   el.innerHTML=h;
 }
 var lastKey=null, lastSpoon="";  // 저장 이미지용 마지막 결과
-var CTA_BASE='https://acttub.com/?utm_source=voice-color&utm_medium=result_card&utm_campaign=voice2act';
+// 결과 → 앱 설치. Airbridge 트래킹 링크(채널 voice-color, 캠페인 voice2app)라 스토어 설치·가입까지 출처가 남는다.
+// 데스크톱은 Airbridge 설정상 acttub.com으로 간다.
+var CTA_BASE='https://abr.ge/@acttub/voice-color?ad_creative=line_cta&ad_group=result_card&campaign=voice2app&tracking_template_id=01magbfv2q4c0v2ke918504f42&ad_type=click';
+// 색마다 어울리는 창작 대사 한 줄. 판정이 아니라 "이런 결도 해볼 수 있어"의 예시다.
+var LINES={
+  velvet:"괜찮아. 오늘은 내가 끝까지 옆에 있을게.",
+  oak:"서두르지 마. 우리 아버지도 이 나무 하나 키우는 데 삼십 년 걸렸어.",
+  bronze:"지금부터 내 말 잘 들어. 두 번 말 안 해.",
+  noir:"웃지 마. 네가 웃을 때가 제일 무서워.",
+  caramel:"밥은 먹었어? 안 먹었으면 나랑 먹자.",
+  latte:"천천히 말해도 돼. 나 어디 안 가.",
+  denim:"야, 그거 네 잘못 아니야. 진짜로.",
+  steel:"감정은 빼고 사실만 말씀하세요.",
+  honey:"왔어? 오늘 하루 어땠는지 다 얘기해 줘.",
+  cotton:"나 사실… 너한테 고맙다는 말 하고 싶었어.",
+  soda:"됐고! 지금 당장 출발하자, 늦었어!",
+  mint:"정리할게. 우리 여기까지만 하자.",
+  sunshine:"합격이래! 엄마, 나 합격했대!",
+  marshmallow:"언니, 나 오늘만 같이 자면 안 돼?",
+  sparkle:"자, 다들 주목! 지금부터 내가 설명할게.",
+  crystal:"그 말, 정확히 몇 시에 하셨는지 기억나세요?"
+};
 
 // 인바운드 채널 승계 — link-hub·인스타 등에서 utm_source를 달고 들어온 사람이
 // acttub/acti로 넘어갈 때 그 채널을 잃지 않게 한다. voice-color-app 자신의
 // utm_source(=voice-color)는 그대로 두고, 원 채널은 utm_term에 따로 싣는다.
 var UPSTREAM_KEY='vc_upstream';
 // 광고 소재는 원 채널(utm_source)로 안 갈린다 — 그건 채널 이름(instagram)일 뿐이고
-// 소재는 medium·campaign·content 에 있다. CTA_BASE 의 기존 슬롯은 다 차 있고
+// 소재는 medium·campaign·content 에 있다. acti 링크의 기존 UTM 슬롯은 다 차 있고
 // utm_content 는 진단 시리즈가 쓰고 있어, 아무도 안 쓰는 utm_id 한 칸에 이어 붙인다.
 var AD_ID_KEY='vc_ad_id';
 (function captureUpstream(){
@@ -590,6 +621,13 @@ function withUpstream(href){
   var u=upstream(), a=adId();
   if(u) href+='&utm_term='+encodeURIComponent(u);
   if(a) href+='&utm_id='+encodeURIComponent(a);
+  return href;
+}
+// 앱 CTA(Airbridge 링크)용. Airbridge 파라미터 이름으로 같은 값을 싣는다: term=원 채널, sub_id=원 광고 소재.
+function withUpstreamAbr(href){
+  var u=upstream(), a=adId();
+  if(u) href+='&term='+encodeURIComponent(u);
+  if(a) href+='&sub_id='+encodeURIComponent(a);
   return href;
 }
 
@@ -955,7 +993,9 @@ function renderResult(data){
     cell ? '16색 중 '+TONES[cell.r]+' × '+TEXTURES_LONG[cell.c] : '';
   // 어떤 색이 가입으로 이어지는지 acttub 쪽에서 분해할 수 있게 계열을 UTM에 싣는다
   var cta=document.getElementById('cta');
-  cta.href=withUpstream(CTA_BASE+'&utm_content='+encodeURIComponent(data.series));
+  cta.href=withUpstreamAbr(CTA_BASE+'&content='+encodeURIComponent(data.series));
+  var line=LINES[data.series], lw=document.getElementById('r-line-wrap');
+  if(line){ document.getElementById('r-line').textContent='“'+line+'”'; lw.hidden=false; } else lw.hidden=true;
   show('s-result');
   // push가 아니라 replace다 — 결과에서 뒤로 누르면 녹음 화면이 아니라 랜딩으로 가야 한다
   markScreen('s-result',false);
